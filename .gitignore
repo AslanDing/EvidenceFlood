@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.out
+*.rpt
+*.log
+runs/
+cache/

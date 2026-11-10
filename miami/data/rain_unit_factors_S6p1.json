@@ -1,0 +1,768 @@
+{
+ "S20G_R": {
+  "status": "ok",
+  "dbkey_used": "VN228",
+  "dbkeys": [
+   {
+    "dbkey": "90604",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN228",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 173.578,
+  "train_sfbench_sum": 16.60599844091086,
+  "train_ratio": 0.09566879697260516,
+  "val_raw_inches": 49.08,
+  "val_sfbench_sum": 4.703383862433839,
+  "val_ratio": 0.09583096704225426,
+  "test_raw_inches": 45.660000000000004,
+  "test_sfbench_sum": 4.6887978174602924,
+  "test_ratio": 0.10268939591459247,
+  "train_hourly_corr_with_raw_sum": 0.9705400018718998,
+  "factor_sfb_per_inch": 0.09566879697260516
+ },
+ "S124_R": {
+  "status": "ok",
+  "dbkey_used": "VN178",
+  "dbkeys": [
+   {
+    "dbkey": "90600",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN178",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 183.897,
+  "train_sfbench_sum": 20.12727919580411,
+  "train_ratio": 0.10944865438698897,
+  "val_raw_inches": 56.64300000000001,
+  "val_sfbench_sum": 6.6892161468161175,
+  "val_ratio": 0.11809431256847477,
+  "test_raw_inches": 52.405,
+  "test_sfbench_sum": 6.111672486772452,
+  "test_ratio": 0.11662384289232806,
+  "train_hourly_corr_with_raw_sum": 0.9314476415724903,
+  "factor_sfb_per_inch": 0.10944865438698897
+ },
+ "MIAMI.FS_R": {
+  "status": "ok",
+  "dbkey_used": "IY095",
+  "dbkeys": [
+   {
+    "dbkey": "IY095",
+    "recorder": "CR10",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN135",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 226.86,
+  "train_sfbench_sum": 14.519086247630273,
+  "train_ratio": 0.06400020385978257,
+  "val_raw_inches": 60.89999999999999,
+  "val_sfbench_sum": 3.9499387205386958,
+  "val_ratio": 0.06485942069850076,
+  "test_raw_inches": 72.99000000000001,
+  "test_sfbench_sum": 4.660140331890302,
+  "test_ratio": 0.06384628485943693,
+  "train_hourly_corr_with_raw_sum": 0.8814923874305876,
+  "factor_sfb_per_inch": 0.06400020385978257
+ },
+ "G54_R": {
+  "status": "ok",
+  "dbkey_used": "VN071",
+  "dbkeys": [
+   {
+    "dbkey": "90542",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN071",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 185.35899999999998,
+  "train_sfbench_sum": 16.13264848161089,
+  "train_ratio": 0.08703461111470655,
+  "val_raw_inches": 61.90800000000001,
+  "val_sfbench_sum": 5.202748124098095,
+  "val_ratio": 0.08403999683559628,
+  "test_raw_inches": 69.699,
+  "test_sfbench_sum": 7.144078993691458,
+  "test_ratio": 0.10249901711203115,
+  "train_hourly_corr_with_raw_sum": 0.8891159195080439,
+  "factor_sfb_per_inch": 0.08703461111470655
+ },
+ "S125_R": {
+  "status": "ok",
+  "dbkey_used": "VN180",
+  "dbkeys": [
+   {
+    "dbkey": "90601",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN180",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 181.32000000000002,
+  "train_sfbench_sum": 14.801302767221795,
+  "train_ratio": 0.08163083370406901,
+  "val_raw_inches": 55.47,
+  "val_sfbench_sum": 4.826494496244469,
+  "val_ratio": 0.08701089771488137,
+  "test_raw_inches": 51.05800000000001,
+  "test_sfbench_sum": 4.6558732147481825,
+  "test_ratio": 0.09118792774390266,
+  "train_hourly_corr_with_raw_sum": 0.8846175395632153,
+  "factor_sfb_per_inch": 0.08163083370406901
+ },
+ "S20F_R": {
+  "status": "ok",
+  "dbkey_used": "VN226",
+  "dbkeys": [
+   {
+    "dbkey": "90612",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN226",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 153.479,
+  "train_sfbench_sum": 15.25634511784504,
+  "train_ratio": 0.09940346964630366,
+  "val_raw_inches": 47.82,
+  "val_sfbench_sum": 4.678932605820082,
+  "val_ratio": 0.09784468017189632,
+  "test_raw_inches": 45.378,
+  "test_sfbench_sum": 4.581018849206325,
+  "test_ratio": 0.10095241855538642,
+  "train_hourly_corr_with_raw_sum": 0.9421315593467564,
+  "factor_sfb_per_inch": 0.09940346964630366
+ },
+ "S338_R": {
+  "status": "ok",
+  "dbkey_used": "VN262",
+  "dbkeys": [
+   {
+    "dbkey": "90584",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN262",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 185.17100000000002,
+  "train_sfbench_sum": 18.87201188672429,
+  "train_ratio": 0.10191667100531017,
+  "val_raw_inches": 50.86,
+  "val_sfbench_sum": 5.074963359788335,
+  "val_ratio": 0.09978299960260194,
+  "test_raw_inches": 56.476000000000006,
+  "test_sfbench_sum": 5.403461231361204,
+  "test_ratio": 0.09567712358101146,
+  "train_hourly_corr_with_raw_sum": 0.9378952747050477,
+  "factor_sfb_per_inch": 0.10191667100531017
+ },
+ "S167_R": {
+  "status": "ok",
+  "dbkey_used": "VN208",
+  "dbkeys": [
+   {
+    "dbkey": "90571",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN208",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 189.21400000000003,
+  "train_sfbench_sum": 19.398268253968165,
+  "train_ratio": 0.10252025882845964,
+  "val_raw_inches": 54.551,
+  "val_sfbench_sum": 5.67024768518516,
+  "val_ratio": 0.10394397325778006,
+  "test_raw_inches": 55.614000000000004,
+  "test_sfbench_sum": 5.536798809523782,
+  "test_ratio": 0.0995576439300137,
+  "train_hourly_corr_with_raw_sum": 0.9593249819502857,
+  "factor_sfb_per_inch": 0.10252025882845964
+ },
+ "S165_R": {
+  "status": "ok",
+  "dbkey_used": "VN206",
+  "dbkeys": [
+   {
+    "dbkey": "16688",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN206",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 173.06000000000003,
+  "train_sfbench_sum": 19.450771031745948,
+  "train_ratio": 0.11239322218736822,
+  "val_raw_inches": 52.61799999999999,
+  "val_sfbench_sum": 6.012912103174579,
+  "val_ratio": 0.11427481286203543,
+  "test_raw_inches": 56.198,
+  "test_sfbench_sum": 6.159879365079338,
+  "test_ratio": 0.10961029511867572,
+  "train_hourly_corr_with_raw_sum": 0.9451456525804969,
+  "factor_sfb_per_inch": 0.11239322218736822
+ },
+ "S9_R": {
+  "status": "ok",
+  "dbkey_used": "VN350",
+  "dbkeys": [
+   {
+    "dbkey": "SD000",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN350",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 159.21200000000002,
+  "train_sfbench_sum": 11.510144540607907,
+  "train_ratio": 0.07229445356259519,
+  "val_raw_inches": 53.311,
+  "val_sfbench_sum": 3.4049000002224754,
+  "val_ratio": 0.06386861998879172,
+  "test_raw_inches": 61.086000000000006,
+  "test_sfbench_sum": 4.109094025782696,
+  "test_ratio": 0.06726736119213396,
+  "train_hourly_corr_with_raw_sum": 0.8349623284365221,
+  "factor_sfb_per_inch": 0.07229445356259519
+ },
+ "S123": {
+  "status": "ok",
+  "dbkey_used": "VN176",
+  "dbkeys": [
+   {
+    "dbkey": "90593",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN176",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 163.48000000000002,
+  "train_sfbench_sum": 12.98393674905241,
+  "train_ratio": 0.07942217243119898,
+  "val_raw_inches": 46.53200000000001,
+  "val_sfbench_sum": 3.7980517075516826,
+  "val_ratio": 0.08162236111819139,
+  "test_raw_inches": 63.28,
+  "test_sfbench_sum": 4.568728475228445,
+  "test_ratio": 0.0721986168651777,
+  "train_hourly_corr_with_raw_sum": 0.8769691356268302,
+  "factor_sfb_per_inch": 0.07942217243119898
+ },
+ "S27_R": {
+  "status": "ok",
+  "dbkey_used": "VN236",
+  "dbkeys": [
+   {
+    "dbkey": "90581",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN236",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 175.692,
+  "train_sfbench_sum": 13.739835642964596,
+  "train_ratio": 0.07820410515541172,
+  "val_raw_inches": 48.72,
+  "val_sfbench_sum": 3.4221909716529733,
+  "val_ratio": 0.07024201501750767,
+  "test_raw_inches": 63.24000000000001,
+  "test_sfbench_sum": 5.931614213564183,
+  "test_ratio": 0.0937952911695791,
+  "train_hourly_corr_with_raw_sum": 0.872149787235858,
+  "factor_sfb_per_inch": 0.07820410515541172
+ },
+ "S331_R": {
+  "status": "ok",
+  "dbkey_used": "VN250",
+  "dbkeys": [
+   {
+    "dbkey": "P6931",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN250",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 212.523,
+  "train_sfbench_sum": 15.89016911976902,
+  "train_ratio": 0.07476917378245658,
+  "val_raw_inches": 56.040000000000006,
+  "val_sfbench_sum": 4.220210386835357,
+  "val_ratio": 0.07530710897279366,
+  "test_raw_inches": 64.914,
+  "test_sfbench_sum": 4.619481117956091,
+  "test_ratio": 0.0711630945243875,
+  "train_hourly_corr_with_raw_sum": 0.8834599026339347,
+  "factor_sfb_per_inch": 0.07476917378245658
+ },
+ "S36_R": {
+  "status": "ok",
+  "dbkey_used": "VN269",
+  "dbkeys": [
+   {
+    "dbkey": "90586",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN269",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 182.01600000000002,
+  "train_sfbench_sum": 17.389372901635316,
+  "train_ratio": 0.09553760604361877,
+  "val_raw_inches": 53.424,
+  "val_sfbench_sum": 5.273428571428547,
+  "val_ratio": 0.09870898044752446,
+  "test_raw_inches": 60.789,
+  "test_sfbench_sum": 5.91476935286932,
+  "test_ratio": 0.09729999428958068,
+  "train_hourly_corr_with_raw_sum": 0.9711804588936771,
+  "factor_sfb_per_inch": 0.09553760604361877
+ },
+ "S26_R": {
+  "status": "ok",
+  "dbkey_used": "VN234",
+  "dbkeys": [
+   {
+    "dbkey": "90607",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN234",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 194.67800000000003,
+  "train_sfbench_sum": 19.24422334656075,
+  "train_ratio": 0.09885155665540404,
+  "val_raw_inches": 57.47700000000001,
+  "val_sfbench_sum": 5.821049603174577,
+  "val_ratio": 0.10127615573489529,
+  "test_raw_inches": 72.21,
+  "test_sfbench_sum": 7.203985317460283,
+  "test_ratio": 0.09976437221243988,
+  "train_hourly_corr_with_raw_sum": 0.9572790975126976,
+  "factor_sfb_per_inch": 0.09885155665540404
+ },
+ "S29Z_R": {
+  "status": "ok",
+  "dbkey_used": "VN242",
+  "dbkeys": [
+   {
+    "dbkey": "90608",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN242",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 195.23999999999998,
+  "train_sfbench_sum": 21.471568650793554,
+  "train_ratio": 0.10997525430646156,
+  "val_raw_inches": 56.205,
+  "val_sfbench_sum": 6.138522619047592,
+  "val_ratio": 0.10921666433675993,
+  "test_raw_inches": 78.26599999999999,
+  "test_sfbench_sum": 8.242867328042294,
+  "test_ratio": 0.10531862274860469,
+  "train_hourly_corr_with_raw_sum": 0.9384821141175816,
+  "factor_sfb_per_inch": 0.10997525430646156
+ },
+ "S335_R": {
+  "status": "ok",
+  "dbkey_used": "VN258",
+  "dbkeys": [
+   {
+    "dbkey": "90583",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN258",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 172.993,
+  "train_sfbench_sum": 18.946644721019627,
+  "train_ratio": 0.10952260912880653,
+  "val_raw_inches": 69.14800000000001,
+  "val_sfbench_sum": 7.008502314814788,
+  "val_ratio": 0.10135509797557105,
+  "test_raw_inches": 59.3,
+  "test_sfbench_sum": 6.29588928571426,
+  "test_ratio": 0.10617013972536696,
+  "train_hourly_corr_with_raw_sum": 0.9517399742723126,
+  "factor_sfb_per_inch": 0.10952260912880653
+ },
+ "S13_R": {
+  "status": "ok",
+  "dbkey_used": "VN188",
+  "dbkeys": [
+   {
+    "dbkey": "90554",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN188",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 167.36100000000005,
+  "train_sfbench_sum": 33.780191613479,
+  "train_ratio": 0.20184028306163915,
+  "val_raw_inches": 61.23800000000001,
+  "val_sfbench_sum": 5.680704497354471,
+  "val_ratio": 0.09276437011911673,
+  "test_raw_inches": 74.018,
+  "test_sfbench_sum": 7.378868386243348,
+  "test_ratio": 0.09969018868712134,
+  "train_hourly_corr_with_raw_sum": 0.8922820844702107,
+  "factor_sfb_per_inch": 0.20184028306163915
+ },
+ "S21A_R": {
+  "status": "ok",
+  "dbkey_used": "VN232",
+  "dbkeys": [
+   {
+    "dbkey": "90559",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN232",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 159.51999999999998,
+  "train_sfbench_sum": 16.110085995485914,
+  "train_ratio": 0.10099101050329687,
+  "val_raw_inches": 43.28999999999999,
+  "val_sfbench_sum": 4.498756216931195,
+  "val_ratio": 0.10392137253248315,
+  "test_raw_inches": 51.808,
+  "test_sfbench_sum": 5.4134503306878035,
+  "test_ratio": 0.10449062559233716,
+  "train_hourly_corr_with_raw_sum": 0.9543876456111087,
+  "factor_sfb_per_inch": 0.10099101050329687
+ },
+ "S28Z_R": {
+  "status": "ok",
+  "dbkey_used": "VN238",
+  "dbkeys": [
+   {
+    "dbkey": "90569",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN238",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 199.00100000000003,
+  "train_sfbench_sum": 21.915911111111015,
+  "train_ratio": 0.11012965317315497,
+  "val_raw_inches": 58.153,
+  "val_sfbench_sum": 6.312152116402091,
+  "val_ratio": 0.10854387764005453,
+  "test_raw_inches": 72.258,
+  "test_sfbench_sum": 7.610245833333302,
+  "test_ratio": 0.10532046047957738,
+  "train_hourly_corr_with_raw_sum": 0.937890628643817,
+  "factor_sfb_per_inch": 0.11012965317315497
+ },
+ "S29_R": {
+  "status": "ok",
+  "dbkey_used": "VN240",
+  "dbkeys": [
+   {
+    "dbkey": "90560",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN240",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 171.621,
+  "train_sfbench_sum": 16.28361235569977,
+  "train_ratio": 0.09488123455579311,
+  "val_raw_inches": 42.897,
+  "val_sfbench_sum": 3.8498609367484145,
+  "val_ratio": 0.08974662416365747,
+  "test_raw_inches": 71.38900000000001,
+  "test_sfbench_sum": 6.109100745550714,
+  "test_ratio": 0.08557481888737359,
+  "train_hourly_corr_with_raw_sum": 0.9686949909857241,
+  "factor_sfb_per_inch": 0.09488123455579311
+ },
+ "S33_R": {
+  "status": "ok",
+  "dbkey_used": "VN248",
+  "dbkeys": [
+   {
+    "dbkey": "AI438",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN248",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 187.41500000000002,
+  "train_sfbench_sum": 13.834055285917694,
+  "train_ratio": 0.07381509103282924,
+  "val_raw_inches": 57.781,
+  "val_sfbench_sum": 4.2393237850112575,
+  "val_ratio": 0.07336881994100583,
+  "test_raw_inches": 67.03,
+  "test_sfbench_sum": 4.748450013385273,
+  "test_ratio": 0.07084066855714267,
+  "train_hourly_corr_with_raw_sum": 0.9190788292266975,
+  "factor_sfb_per_inch": 0.07381509103282924
+ },
+ "S334_R": {
+  "status": "ok",
+  "dbkey_used": "VN256",
+  "dbkeys": [
+   {
+    "dbkey": "90567",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN256",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 164.12,
+  "train_sfbench_sum": 17.40926414141405,
+  "train_ratio": 0.10607643274076316,
+  "val_raw_inches": 59.93,
+  "val_sfbench_sum": 5.9941742063491805,
+  "val_ratio": 0.100019592964278,
+  "test_raw_inches": 51.00900000000001,
+  "test_sfbench_sum": 5.124290079365052,
+  "test_ratio": 0.10045854808690723,
+  "train_hourly_corr_with_raw_sum": 0.9625363011917822,
+  "factor_sfb_per_inch": 0.10607643274076316
+ },
+ "S179_R": {
+  "status": "ok",
+  "dbkey_used": "VN216",
+  "dbkeys": [
+   {
+    "dbkey": "90558",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN216",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 169.63899999999998,
+  "train_sfbench_sum": 14.026371470658889,
+  "train_ratio": 0.08268364863421082,
+  "val_raw_inches": 54.51,
+  "val_sfbench_sum": 4.459710793835768,
+  "val_ratio": 0.08181454400726047,
+  "test_raw_inches": 50.41,
+  "test_sfbench_sum": 4.208161047286021,
+  "test_ratio": 0.08347869564146045,
+  "train_hourly_corr_with_raw_sum": 0.872530908360879,
+  "factor_sfb_per_inch": 0.08268364863421082
+ },
+ "S21_R": {
+  "status": "ok",
+  "dbkey_used": "VN230",
+  "dbkeys": [
+   {
+    "dbkey": "90605",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN230",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 146.38299999999998,
+  "train_sfbench_sum": 14.34982693001435,
+  "train_ratio": 0.09802932669787033,
+  "val_raw_inches": 42.309000000000005,
+  "val_sfbench_sum": 4.21832956349204,
+  "val_ratio": 0.09970288977503698,
+  "test_raw_inches": 57.223000000000006,
+  "test_sfbench_sum": 5.495833333333306,
+  "test_ratio": 0.09604238388992722,
+  "train_hourly_corr_with_raw_sum": 0.962867607514027,
+  "factor_sfb_per_inch": 0.09802932669787033
+ },
+ "S336_R": {
+  "status": "ok",
+  "dbkey_used": "IY649",
+  "dbkeys": [
+   {
+    "dbkey": "IY649",
+    "recorder": "CR10",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN260",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 168.07999999999998,
+  "train_sfbench_sum": 11.249678354978268,
+  "train_ratio": 0.06693049949415915,
+  "val_raw_inches": 55.86000000000001,
+  "val_sfbench_sum": 5.145081589706564,
+  "val_ratio": 0.09210672376846694,
+  "test_raw_inches": 57.940000000000005,
+  "test_sfbench_sum": 3.779114297739271,
+  "test_ratio": 0.06522461680599362,
+  "train_hourly_corr_with_raw_sum": 0.868753557429271,
+  "factor_sfb_per_inch": 0.06693049949415915
+ },
+ "S331W": {
+  "status": "ok",
+  "dbkey_used": "IY618",
+  "dbkeys": [
+   {
+    "dbkey": "IY618",
+    "recorder": "CR10",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN252",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 188.37,
+  "train_sfbench_sum": 17.09419731842223,
+  "train_ratio": 0.09074798172969277,
+  "val_raw_inches": 45.7,
+  "val_sfbench_sum": 6.790020117845086,
+  "val_ratio": 0.14857812074059268,
+  "test_raw_inches": 68.0,
+  "test_sfbench_sum": 4.124153860028835,
+  "test_ratio": 0.060649321471012284,
+  "train_hourly_corr_with_raw_sum": 0.558319761470566,
+  "factor_sfb_per_inch": 0.09074798172969277
+ },
+ "FT. LAUD_R": {
+  "status": "no raw RAIN dbkey",
+  "dbkeys": [
+   {
+    "dbkey": "IX334",
+    "recorder": "COMP",
+    "units": "Inches"
+   }
+  ]
+ },
+ "S30_R": {
+  "status": "ok",
+  "dbkey_used": "VN246",
+  "dbkeys": [
+   {
+    "dbkey": "90570",
+    "recorder": "TELE",
+    "units": "Inches"
+   },
+   {
+    "dbkey": "VN246",
+    "recorder": "NRG",
+    "units": "Inches"
+   }
+  ],
+  "train_raw_inches": 160.987,
+  "train_sfbench_sum": 12.656062432937343,
+  "train_ratio": 0.07861543126424707,
+  "val_raw_inches": 53.650000000000006,
+  "val_sfbench_sum": 3.91216890516888,
+  "val_ratio": 0.07292020326503038,
+  "test_raw_inches": 56.012,
+  "test_sfbench_sum": 4.892365367965338,
+  "test_ratio": 0.08734495050998604,
+  "train_hourly_corr_with_raw_sum": 0.8791725284264654,
+  "factor_sfb_per_inch": 0.07861543126424707
+ }
+}

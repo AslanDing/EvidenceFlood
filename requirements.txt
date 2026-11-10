@@ -1,0 +1,11 @@
+# forecasters, queries and checks (versions of the environment the paper's runs used)
+torch==2.6.0
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+pyproj==3.7.1
+shapely==2.1.0
+# simulator (SWMM 5.2.4); gen_storms.py and cf_truth.py need only numpy and these
+pyswmm==2.1.0
+swmm-toolkit==0.17.0
+pystorms==1.0.0
