@@ -1,6 +1,6 @@
 # Interpretable Compound Flood Forecasting with Evidence-Graded Explanations: code
 
-Code for the KDD 2027 AI for Sciences paper of the same title. Four scenario forecasters predict water levels from
+Code for the Preprint paper of the same title. Four scenario forecasters predict water levels from
 explicit future drivers (rain, ocean boundary, gate and pump operations). Every forecast peak is explained by driver
 attribution (Q1), scenario changes (Q2) and the minimum crossing rainfall (Q3), and each kind of explanation is graded
 with model checks, an observational check and paired simulator runs, with untrained model copies as controls.
@@ -13,7 +13,35 @@ driver attribution, Q2 scenario change and Q3 minimum crossing rainfall. (c) Evi
 explanation an evidence class.*
 
 This repository holds the method and the two study systems it is run on in the paper's main pipeline: Miami-Dade
-(SF²Bench split S_6, part 1) and the simulated coastal drainage network *beta* (pystorms, SWMM).
+(SF²Bench split S_6, part 1) and the simulated coastal drainage network *beta* (pystorms, SWMM), plus the interactive
+assistant page built on the Miami-Dade forecasters.
+
+## Interactive assistant page
+
+![Interactive assistant page](assets/assistant_page.png)
+
+*Miami-Dade, 2 September 2019 18:00, canal station BBCW10, Hybrid forecaster (seed 42): the map of the model's graph,
+the forecast card, the linked nodes, the minimum crossing rainfall and the chat panel.*
+
+The page replays the 2019 test year of the Miami-Dade case from saved data for the four models (seed 42), without live
+data. The map draws the model's graph, with the canal stations colored by the margin of their forecast peak, and the
+forecast card draws the measured stage of the past 72 h, the 48-h forecast under the issue-time scenario and the
+high-water threshold. Below it the page lists the nodes linked to the selected station and gives the minimum crossing
+rainfall with its evidence classes. Two tabs beside the chat show the Shapley values of the margin and the forecast
+under added rain, a raised sea or a changed gate or pump setting. In the chat panel an open-weight LLM (gemma 4, about
+26B parameters, run locally through ollama) answers questions about the forecast by calling the scenario forecaster as
+a tool. Code checks every number of an answer against the tool outputs and replaces a failing answer by a template
+written from those outputs, and every answer lists the evidence classes of the explanations it uses. Answers about a
+changed scenario are simulated outcomes of the model, shown as information and never as instructions. The page was not
+used in a study with people and is not deployed.
+
+```bash
+bash assistant/serve_llm.sh                       # ollama on 127.0.0.1:11535 (OLLAMA_BIN, OLLAMA_MODELS; or ASSISTANT_LLM_URL)
+python -B assistant/web/server.py --port 8810     # then open http://localhost:8810 (English: /en)
+```
+
+The page reads the scenario-input runs `runs/miami/<model>_s42/` and the issue-time rain forecast of the Miami-Dade
+pipeline (`ASSISTANT_RUNS`, `ASSISTANT_RAIN_FORECAST` to point elsewhere) and runs every query on the CPU.
 
 ## Layout
 
@@ -22,6 +50,7 @@ This repository holds the method and the two study systems it is run on in the p
 | `floodxai/` | The library: data and flux graph, the four forecasters, driver scenarios, training, metrics, the observational check and its verdict rules. |
 | `miami/` | Miami-Dade pipeline: issue-time rain forecast, training, scenario evaluation, Q1 attribution, Q2/Q3 scenario grid, gradient XAI baselines, observational check and verdicts. `miami/data/` holds the rain unit factors and the station groups fixed on the 2018 validation year (the surge group was chosen by hand from the 2018 correlations; see `miami/station_groups.py`). |
 | `simulator/` | The simulated network: storm generation and simulation, training on the storms, scenario evaluation with altered-input variants, paired simulator runs (true responses), the models' answers to the same changes, and the report that scores them. `simulator/inp/beta_stock_copy.inp` is a byte copy of the pystorms 1.0.0 network file. |
+| `assistant/` | The interactive assistant page: query engine on one Miami-Dade forecaster (`engine.py`), the agent's tools with their evidence labels (`tools.py`, `labels.json`), the LLM agent loop and its guards (`agent.py`, `chat.py`, `prompts/`), the answer checks (`check.py`, with `briefcheck.py` and `m6_detectors.py`), background facts (`kb.py`, `kb.json`), the LLM client (`llm.py`, `serve_llm.sh`), and the web server and page (`web/`). |
 | `assets/` | Figures used in this README. |
 
 ## The four forecasters
@@ -48,6 +77,7 @@ surge at their last value and uses a statistical rain forecast fitted on the tra
 * Models: Python 3.12.9, PyTorch 2.6.0 (CUDA 12.4), NumPy 1.26.4, pandas 2.2.3, SciPy 1.15.2, pyproj, shapely; run on
   NVIDIA A100 GPUs.
 * Simulator: SWMM 5.2.4 through pyswmm 2.1.0 and swmm-toolkit 0.17.0, with the network files of pystorms 1.0.0, on CPUs.
+* Assistant page: aiohttp and the openai client, with an open-weight LLM served by ollama (`assistant/serve_llm.sh`).
 
 `requirements.txt` lists the packages. The simulator steps that run SWMM (`gen_storms.py`, `cf_truth.py`) need only
 NumPy, pyswmm and pystorms, so they can use a separate environment (`SWMM_PY` in `simulator/run_pipeline.sh`).

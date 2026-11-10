@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Flood Assistant</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<!-- light only; every visible string comes from the dictionary in app.js ("/" Chinese, "/en" English) -->
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b6e99"/>
+      <path d="M5 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3 2 1.5 2 1.5M5 23c3 0 3-3 6-3s3 3 6 3 3-3 6-3 2 1.5 2 1.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M15 5v7m-3-3 3 3 3-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+  </div>
+  <div class="sp"></div>
+  <span class="pill"><span class="dot" id="llmDot"></span><span id="llmText"></span></span>
+  <div class="seg" id="langSeg"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<section class="bar">
+  <div class="ctl"><label data-t="model"></label><div class="seg" id="modelSeg"></div></div>
+  <div class="ctl"><label data-t="issueTime"></label>
+    <div class="time">
+      <button class="ibtn" data-step="-4" title="-24 h">−24h</button><button class="ibtn" data-step="-1" title="-6 h">−6h</button>
+      <div class="when" id="when">—</div>
+      <button class="ibtn" data-step="1" title="+6 h">+6h</button><button class="ibtn" data-step="4" title="+24 h">+24h</button>
+    </div></div>
+  <div class="ctl"><label data-t="notable"></label><select class="in" id="notable"></select></div>
+  <div class="ctl"><label data-t="station"></label><select class="in" id="stationSel"></select></div>
+  <div class="scen" id="scen"></div>
+</section>
+
+<main class="main">
+  <div class="col">
+    <section class="card">
+      <header><h2 id="sumTitle">—</h2><span id="targetTag"></span><span class="sp"></span><span id="fcBadge"></span></header>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="card">
+      <header><h2 id="chartTitle"></h2><span class="sp"></span>
+        <div class="toggles">
+          <label><input type="checkbox" id="longHist"> <span data-t="tgHist"></span></label>
+          <label><input type="checkbox" id="showObs"> <span data-t="tgObs"></span></label>
+          <button class="ghost" id="clearCurves" data-t="clearCurves"></button>
+        </div></header>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+      <div class="chartnote" id="chartNote"></div>
+    </section>
+
+    <section class="card">
+      <header><h2 id="relTitle"></h2><span class="sp"></span><span class="sub" data-t="relSub"></span></header>
+      <div class="body" id="related"><span class="skel">…</span></div>
+      <div class="nhcharts" id="nhCharts"></div>
+    </section>
+
+    <section class="card">
+      <header><h2 data-t="astarTitle"></h2><span class="sp"></span><span class="sub" data-t="astarSub"></span></header>
+      <div class="body astar" id="astar"><span class="skel">…</span></div>
+    </section>
+  </div>
+
+  <div class="col right">
+    <section class="card mapcard">
+      <header><h2 data-t="mapTitle"></h2><span class="sp"></span>
+        <label class="small"><input type="checkbox" id="showRain" checked> <span data-t="tgRain"></span></label>
+        <button class="ibtn" id="fitBtn" data-t="fit"></button></header>
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card tabcard">
+      <nav class="tabs" id="tabs">
+        <button data-tab="chat" class="on" data-t="tabChat"></button>
+        <button data-tab="drivers" data-t="tabDrivers"></button>
+        <button data-tab="whatif" data-t="tabWhatif"></button>
+      </nav>
+      <div class="tab on" id="tab-chat">
+        <div class="msgs" id="msgs"></div>
+        <div class="chips" id="chips"></div>
+        <div class="composer"><textarea id="ask" rows="1"></textarea><button class="send" id="send" data-t="send"></button>
+          <button class="ibtn" id="clearChat" title="clear">⟲</button></div>
+      </div>
+      <div class="tab" id="tab-drivers"><div class="tabbody" id="drivers"></div></div>
+      <div class="tab" id="tab-whatif"><div class="tabbody">
+        <p class="muted" data-t="wiIntro"></p>
+        <div class="wi">
+          <div class="ctl"><label><span data-t="addRain"></span><b id="rainV">0 mm</b></label><input type="range" id="rain" min="0" max="80" step="1" value="0"></div>
+          <div class="ctl"><label><span data-t="addSea"></span><b id="seaV">0 cm</b></label><input type="range" id="sea" min="0" max="36" step="1" value="0"></div>
+          <div class="ctl"><label data-t="operate"></label>
+            <div class="row2"><select class="in" id="asset"></select><select class="in" id="setting"></select></div></div>
+        </div>
+        <div class="row3"><button class="primary" id="runWi" data-t="runWi"></button><button class="ghost" id="resetWi" data-t="resetWi"></button></div>
+        <div id="wiOut"></div>
+        <div class="note" data-t="wiNote"></div>
+      </div></div>
+    </section>
+  </div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

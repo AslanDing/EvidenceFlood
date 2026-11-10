@@ -1,0 +1,1226 @@
+{
+ "classes": {
+  "sim_supported": "Supported by paired simulations",
+  "sim_supported_partly": "Supported in part by paired simulations",
+  "sim_wrong": "Shown wrong in paired simulations",
+  "not_verifiable": "Not checkable on Miami-Dade",
+  "no_claim": "Not tested in paired simulations",
+  "forecast": "Forecast: checkable against observations only afterwards",
+  "observation": "Observation"
+ },
+ "miami": {
+  "scenario_gnn": {
+   "q0_forecast": {
+    "class": "forecast",
+    "text": "Scenario GNN under the issue-time scenario, 2018 model-selection year: median canal NSE 0.886 ± 0.001 over three seeds; persistence 0.851. In this region and under this protocol.",
+    "hindsight_text": "2019 test year: median canal NSE 0.811 ± 0.003; persistence 0.755.",
+    "must_travel": [
+     "Forecast accuracy does not certify the scenario responses.",
+     "The perfect-driver hindcast (realized future drivers) is a diagnostic reference only."
+    ],
+    "claims": [
+     "N01",
+     "N12"
+    ]
+   },
+   "threshold": {
+    "class": "observation",
+    "text": "High-water threshold u = the station's training-period (2015-2017) 95th percentile (p95): a statistical proxy for high water, not a measure of surface water or damage.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "phi_R": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Rain attributions of this architecture rank the simulator's per-node rain effects (median rank correlation 0.94; untrained copy 0.32) but understate their size (mean signed error -3.0 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_S": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "No tested architecture carries a raised ocean boundary inland: the median response ratio to an added 30.48 cm of outlet stage over near-outlet cells is 0.00, and the surge attribution error of this architecture (2.31 cm) is that of a model that does not respond (2.36 cm).",
+    "must_travel": [
+     "Whether the Miami-trained models carry the boundary inland cannot be tested.",
+     "φS is the effect of the surge level held for 48 h against zero surge, not of a future surge change; it is negative when the held surge is a set-down."
+    ],
+    "claims": [
+     "N06",
+     "N07",
+     "N18"
+    ],
+    "hindsight_text": "At the three stations connected to the tide gauge (set defined after the test year was opened), the untrained Scenario GNN attributes almost nothing to surge (90th percentile 0.05 cm).",
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_T": {
+    "class": "not_verifiable",
+    "arch_class": "no_claim",
+    "arch_text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "must_travel": [
+     "φT measures the window's tidal-range anomaly against the training-median range (spring vs neap), not 'the tide'."
+    ],
+    "claims": [],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "v_empty": {
+    "class": "not_verifiable",
+    "text": "Reference output v(empty): no rain, no surge, the astronomical tide rescaled to its training-median range, operations held, history unchanged. It contains history, drainage, held operations and the reference tide, so it does not isolate the effect of the state before the issue time. The three Shapley values sum to q0 minus this reference within 3e-05 cm in the paper's files: faithfulness to the model, not physical correctness.",
+    "claims": [
+     "N02"
+    ]
+   },
+   "astar": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "For added rain, this architecture's threshold decisions on the simulated network are informative but imperfect: balanced accuracy 0.63 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "hindsight_text": "In Miami-Dade (2019 test year), one minimum crossing rainfall per station and issue time recovers at most 29 % of the crossings found by re-running the same model with the rain that fell (event-level analysis fixed in advance; range over models and seeds 15-29 %).",
+    "must_travel": [
+     "A* is a distance to the threshold in rain depth for one model and one scenario family (one 24-h storm shape added at all gauges from the issue time, surge and operations held), not a warning or guidance product.",
+     "'Not crossed within range' means only no crossing for added rain up to the training-period 99.9th percentile of this scenario family; it says nothing about other rain."
+    ],
+    "claims": [
+     "N20",
+     "N22",
+     "N23"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "added_rain": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to an added 25.4 mm on the simulated network: median 0.71 of the simulated change; its peak falls in 19.5 % of the responsive cells where the simulated peak rises.",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds the noise and materiality floors."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "observed": {
+    "class": "observation",
+    "text": "Observed stage over the horizon (hours with CONFIDENCE > 0 only); shown in hindsight mode only. History inputs are the benchmark's preprocessed series, gap-filled over the full record.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "higher_sea": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "Direct response of this architecture to an added 30.48 cm of outlet stage on the simulated coastal network: median response ratio 0.00 over near-outlet cells (1 means correctly sized). No tested architecture carries a raised ocean boundary inland.",
+    "must_travel": [
+     "Whether the Miami-trained models carry a raised sea inland cannot be tested.",
+     "The simulated network is not calibrated to Miami-Dade."
+    ],
+    "ledger_keys": [
+     "beta.k.stage.gnn.k-median.mean"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "operate": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to valve changes on a second simulated network (storage basins and valves, no ocean boundary): median response ratio 0.57 over 9,320 cells, untrained copy 0.00 (1 means correctly sized).",
+    "must_travel": [
+     "Those valves are not Miami-Dade's gates and pumps, so this is evidence about the architecture, not about this structure.",
+     "Gate and pump effects in Miami-Dade were not evaluated."
+    ],
+    "ledger_keys": [
+     "gamma.k_valve.gnn.trained",
+     "gamma.k_valve.gnn.untrained",
+     "gamma.k_valve.ncells"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on a second simulated network (pystorms gamma), not this Miami-Dade checkpoint."
+   }
+  },
+  "hybrid": {
+   "q0_forecast": {
+    "class": "forecast",
+    "text": "Hybrid forecaster under the issue-time scenario, 2018 model-selection year: median canal NSE 0.885 ± 0.001 over three seeds; persistence 0.851. In this region and under this protocol.",
+    "hindsight_text": "2019 test year: median canal NSE 0.804 ± 0.001; persistence 0.755.",
+    "must_travel": [
+     "Forecast accuracy does not certify the scenario responses.",
+     "The perfect-driver hindcast (realized future drivers) is a diagnostic reference only."
+    ],
+    "claims": [
+     "N01",
+     "N12"
+    ]
+   },
+   "threshold": {
+    "class": "observation",
+    "text": "High-water threshold u = the station's training-period (2015-2017) 95th percentile (p95): a statistical proxy for high water, not a measure of surface water or damage.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "phi_R": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Rain attributions of this architecture rank the simulator's per-node rain effects (median rank correlation 0.94; untrained copy 0.15) but understate their size (mean signed error -8.0 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_S": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "No tested architecture carries a raised ocean boundary inland: the median response ratio to an added 30.48 cm of outlet stage over near-outlet cells is 0.00, and the surge attribution error of this architecture (2.28 cm) is that of a model that does not respond (2.36 cm).",
+    "must_travel": [
+     "Whether the Miami-trained models carry the boundary inland cannot be tested.",
+     "φS is the effect of the surge level held for 48 h against zero surge, not of a future surge change; it is negative when the held surge is a set-down."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_T": {
+    "class": "not_verifiable",
+    "arch_class": "no_claim",
+    "arch_text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "must_travel": [
+     "φT measures the window's tidal-range anomaly against the training-median range (spring vs neap), not 'the tide'."
+    ],
+    "claims": [],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "v_empty": {
+    "class": "not_verifiable",
+    "text": "Reference output v(empty): no rain, no surge, the astronomical tide rescaled to its training-median range, operations held, history unchanged. It contains history, drainage, held operations and the reference tide, so it does not isolate the effect of the state before the issue time. The three Shapley values sum to q0 minus this reference within 3e-05 cm in the paper's files: faithfulness to the model, not physical correctness.",
+    "claims": [
+     "N02"
+    ]
+   },
+   "astar": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "For added rain, this architecture's threshold decisions on the simulated network are informative but imperfect: balanced accuracy 0.72 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "hindsight_text": "In Miami-Dade (2019 test year), one minimum crossing rainfall per station and issue time recovers at most 29 % of the crossings found by re-running the same model with the rain that fell (event-level analysis fixed in advance; range over models and seeds 15-29 %).",
+    "must_travel": [
+     "A* is a distance to the threshold in rain depth for one model and one scenario family (one 24-h storm shape added at all gauges from the issue time, surge and operations held), not a warning or guidance product.",
+     "'Not crossed within range' means only no crossing for added rain up to the training-period 99.9th percentile of this scenario family; it says nothing about other rain."
+    ],
+    "claims": [
+     "N20",
+     "N22",
+     "N23"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "added_rain": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to an added 25.4 mm on the simulated network: median 0.92 of the simulated change.",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds the noise and materiality floors."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "observed": {
+    "class": "observation",
+    "text": "Observed stage over the horizon (hours with CONFIDENCE > 0 only); shown in hindsight mode only. History inputs are the benchmark's preprocessed series, gap-filled over the full record.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "higher_sea": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "Direct response of this architecture to an added 30.48 cm of outlet stage on the simulated coastal network: median response ratio 0.00 over near-outlet cells (1 means correctly sized). No tested architecture carries a raised ocean boundary inland.",
+    "must_travel": [
+     "Whether the Miami-trained models carry a raised sea inland cannot be tested.",
+     "The simulated network is not calibrated to Miami-Dade."
+    ],
+    "ledger_keys": [
+     "beta.k.stage.hybrid.k-median.mean"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "operate": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to valve changes on a second simulated network (storage basins and valves, no ocean boundary): median response ratio 0.69 over 9,320 cells, untrained copy 0.00 (1 means correctly sized).",
+    "must_travel": [
+     "Those valves are not Miami-Dade's gates and pumps, so this is evidence about the architecture, not about this structure.",
+     "Gate and pump effects in Miami-Dade were not evaluated."
+    ],
+    "ledger_keys": [
+     "gamma.k_valve.hybrid.trained",
+     "gamma.k_valve.hybrid.untrained",
+     "gamma.k_valve.ncells"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on a second simulated network (pystorms gamma), not this Miami-Dade checkpoint."
+   }
+  },
+  "physics_residual": {
+   "q0_forecast": {
+    "class": "forecast",
+    "text": "Physics + state residual under the issue-time scenario, 2018 model-selection year: median canal NSE 0.875 ± 0.004 over three seeds; persistence 0.851. In this region and under this protocol.",
+    "hindsight_text": "2019 test year: median canal NSE 0.774 ± 0.002; persistence 0.755.",
+    "must_travel": [
+     "Forecast accuracy does not certify the scenario responses.",
+     "The perfect-driver hindcast (realized future drivers) is a diagnostic reference only."
+    ],
+    "claims": [
+     "N01",
+     "N12"
+    ]
+   },
+   "threshold": {
+    "class": "observation",
+    "text": "High-water threshold u = the station's training-period (2015-2017) 95th percentile (p95): a statistical proxy for high water, not a measure of surface water or damage.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "phi_R": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Rain attributions of this architecture rank the simulator's per-node rain effects (median rank correlation 0.83; untrained copy 0.39) but understate their size (mean signed error -13.6 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_S": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "No tested architecture carries a raised ocean boundary inland: the median response ratio to an added 30.48 cm of outlet stage over near-outlet cells is 0.00, and the surge attribution error of this architecture (2.33 cm) is that of a model that does not respond (2.36 cm).",
+    "must_travel": [
+     "Whether the Miami-trained models carry the boundary inland cannot be tested.",
+     "φS is the effect of the surge level held for 48 h against zero surge, not of a future surge change; it is negative when the held surge is a set-down."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_T": {
+    "class": "not_verifiable",
+    "arch_class": "no_claim",
+    "arch_text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "must_travel": [
+     "φT measures the window's tidal-range anomaly against the training-median range (spring vs neap), not 'the tide'."
+    ],
+    "claims": [],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "v_empty": {
+    "class": "not_verifiable",
+    "text": "Reference output v(empty): no rain, no surge, the astronomical tide rescaled to its training-median range, operations held, history unchanged. It contains history, drainage, held operations and the reference tide, so it does not isolate the effect of the state before the issue time. The three Shapley values sum to q0 minus this reference within 3e-05 cm in the paper's files: faithfulness to the model, not physical correctness.",
+    "claims": [
+     "N02"
+    ]
+   },
+   "astar": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "For added rain, this architecture's threshold decisions on the simulated network are informative but imperfect: balanced accuracy 0.69 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "hindsight_text": "In Miami-Dade (2019 test year), one minimum crossing rainfall per station and issue time recovers at most 29 % of the crossings found by re-running the same model with the rain that fell (event-level analysis fixed in advance; range over models and seeds 15-29 %).",
+    "must_travel": [
+     "A* is a distance to the threshold in rain depth for one model and one scenario family (one 24-h storm shape added at all gauges from the issue time, surge and operations held), not a warning or guidance product.",
+     "'Not crossed within range' means only no crossing for added rain up to the training-period 99.9th percentile of this scenario family; it says nothing about other rain."
+    ],
+    "claims": [
+     "N20",
+     "N22",
+     "N23"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "added_rain": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to an added 25.4 mm on the simulated network: median 0.97 of the simulated change.",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds the noise and materiality floors."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "observed": {
+    "class": "observation",
+    "text": "Observed stage over the horizon (hours with CONFIDENCE > 0 only); shown in hindsight mode only. History inputs are the benchmark's preprocessed series, gap-filled over the full record.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "higher_sea": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "Direct response of this architecture to an added 30.48 cm of outlet stage on the simulated coastal network: median response ratio 0.00 over near-outlet cells (1 means correctly sized). No tested architecture carries a raised ocean boundary inland.",
+    "must_travel": [
+     "Whether the Miami-trained models carry a raised sea inland cannot be tested.",
+     "The simulated network is not calibrated to Miami-Dade."
+    ],
+    "ledger_keys": [
+     "beta.k.stage.physres.k-median.mean"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "operate": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to valve changes on a second simulated network (storage basins and valves, no ocean boundary): median response ratio 0.79 over 9,320 cells, untrained copy 0.01 (1 means correctly sized).",
+    "must_travel": [
+     "Those valves are not Miami-Dade's gates and pumps, so this is evidence about the architecture, not about this structure.",
+     "Gate and pump effects in Miami-Dade were not evaluated."
+    ],
+    "ledger_keys": [
+     "gamma.k_valve.physres.trained",
+     "gamma.k_valve.physres.untrained",
+     "gamma.k_valve.ncells"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on a second simulated network (pystorms gamma), not this Miami-Dade checkpoint."
+   }
+  },
+  "physics_only": {
+   "q0_forecast": {
+    "class": "forecast",
+    "text": "Physics-only model under the issue-time scenario, 2018 model-selection year: median canal NSE 0.856 ± 0.001 over three seeds; persistence 0.851. In this region and under this protocol.",
+    "hindsight_text": "2019 test year: median canal NSE 0.752 ± 0.002; persistence 0.755.",
+    "must_travel": [
+     "Forecast accuracy does not certify the scenario responses.",
+     "The perfect-driver hindcast (realized future drivers) is a diagnostic reference only."
+    ],
+    "claims": [
+     "N01",
+     "N12"
+    ]
+   },
+   "threshold": {
+    "class": "observation",
+    "text": "High-water threshold u = the station's training-period (2015-2017) 95th percentile (p95): a statistical proxy for high water, not a measure of surface water or damage.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "phi_R": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Rain attributions of this architecture rank the simulator's per-node rain effects (median rank correlation 0.77; untrained copy 0.36) but understate their size (mean signed error -14.5 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_S": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "No tested architecture carries a raised ocean boundary inland: the median response ratio to an added 30.48 cm of outlet stage over near-outlet cells is 0.00, and the surge attribution error of this architecture (2.33 cm) is that of a model that does not respond (2.36 cm).",
+    "must_travel": [
+     "Whether the Miami-trained models carry the boundary inland cannot be tested.",
+     "φS is the effect of the surge level held for 48 h against zero surge, not of a future surge change; it is negative when the held surge is a set-down."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "phi_T": {
+    "class": "not_verifiable",
+    "arch_class": "no_claim",
+    "arch_text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "must_travel": [
+     "φT measures the window's tidal-range anomaly against the training-median range (spring vs neap), not 'the tide'."
+    ],
+    "claims": [],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "v_empty": {
+    "class": "not_verifiable",
+    "text": "Reference output v(empty): no rain, no surge, the astronomical tide rescaled to its training-median range, operations held, history unchanged. It contains history, drainage, held operations and the reference tide, so it does not isolate the effect of the state before the issue time. The three Shapley values sum to q0 minus this reference within 3e-05 cm in the paper's files: faithfulness to the model, not physical correctness.",
+    "claims": [
+     "N02"
+    ]
+   },
+   "astar": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "For added rain, this architecture's threshold decisions on the simulated network are informative but imperfect: balanced accuracy 0.67 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "hindsight_text": "In Miami-Dade (2019 test year), one minimum crossing rainfall per station and issue time recovers at most 29 % of the crossings found by re-running the same model with the rain that fell (event-level analysis fixed in advance; range over models and seeds 15-29 %).",
+    "must_travel": [
+     "A* is a distance to the threshold in rain depth for one model and one scenario family (one 24-h storm shape added at all gauges from the issue time, surge and operations held), not a warning or guidance product.",
+     "'Not crossed within range' means only no crossing for added rain up to the training-period 99.9th percentile of this scenario family; it says nothing about other rain."
+    ],
+    "claims": [
+     "N20",
+     "N22",
+     "N23"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "added_rain": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to an added 25.4 mm on the simulated network: median 0.86 of the simulated change.",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds the noise and materiality floors."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "observed": {
+    "class": "observation",
+    "text": "Observed stage over the horizon (hours with CONFIDENCE > 0 only); shown in hindsight mode only. History inputs are the benchmark's preprocessed series, gap-filled over the full record.",
+    "claims": [
+     "N28"
+    ]
+   },
+   "higher_sea": {
+    "class": "not_verifiable",
+    "arch_class": "sim_wrong",
+    "arch_text": "Direct response of this architecture to an added 30.48 cm of outlet stage on the simulated coastal network: median response ratio 0.00 over near-outlet cells (1 means correctly sized). No tested architecture carries a raised ocean boundary inland.",
+    "must_travel": [
+     "Whether the Miami-trained models carry a raised sea inland cannot be tested.",
+     "The simulated network is not calibrated to Miami-Dade."
+    ],
+    "ledger_keys": [
+     "beta.k.stage.physonly.k-median.mean"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on the simulated drainage network (pystorms beta), not this Miami-Dade checkpoint. The simulator is not calibrated to Miami-Dade."
+   },
+   "operate": {
+    "class": "not_verifiable",
+    "arch_class": "sim_supported_partly",
+    "arch_text": "Direct response of this architecture to valve changes on a second simulated network (storage basins and valves, no ocean boundary): median response ratio 0.87 over 9,320 cells, untrained copy 0.01 (1 means correctly sized).",
+    "must_travel": [
+     "Those valves are not Miami-Dade's gates and pumps, so this is evidence about the architecture, not about this structure.",
+     "Gate and pump effects in Miami-Dade were not evaluated."
+    ],
+    "ledger_keys": [
+     "gamma.k_valve.physonly.trained",
+     "gamma.k_valve.physonly.untrained",
+     "gamma.k_valve.ncells"
+    ],
+    "arch_note": "Architecture-level evidence: the same architecture trained on a second simulated network (pystorms gamma), not this Miami-Dade checkpoint."
+   }
+  }
+ },
+ "simulated_network": {
+  "scenario_gnn": {
+   "forecast_realized": {
+    "class": "forecast",
+    "text": "Perfect-driver hindcast: the model run with the storm's realized rain and outlet stage, controls held; a diagnostic reference, not an issue-time forecast. In hindsight it is shown beside the simulator's base run. Accuracy does not certify the responses.",
+    "claims": [
+     "N12"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "rain_response": {
+    "class": "sim_supported_partly",
+    "text": "Added 25.4 mm of rain: over runoff-receiving cells where the simulated change exceeds the noise and materiality floors, this architecture's change is a median 0.71 of the simulated change (mean over three seeds; untrained copy 0.00); its peak falls in 19.5 % of the responsive cells where the simulated peak rises.",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds max(2 x noise floor, 1 cm)."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "stage_response": {
+    "class": "sim_wrong",
+    "text": "Added 30.48 cm of outlet stage: the median response ratio over near-outlet cells is 0.00 for this architecture (registered: the raised ocean boundary is not carried inland). In post hoc measures its response stops at the junctions next to the outlet.",
+    "must_travel": [
+     "The response is not absent: in post hoc measures it is non-zero at the junctions next to the outlet."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "interaction": {
+    "class": "sim_wrong",
+    "text": "Rain x outlet-stage interaction at 25.4 mm and 30.48 cm (post hoc): the simulator shows a detectable interaction in 23.7 % of node-storm cells; this architecture recovers 0.8 % of them (signed recall, mean over seeds).",
+    "must_travel": [
+     "Finite difference of 6-h window peaks around the realized drivers; post hoc."
+    ],
+    "claims": [
+     "N08",
+     "N09"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_R": {
+    "class": "sim_supported_partly",
+    "text": "Rain attributions rank the simulator's per-node rain effects (median rank correlation 0.94; untrained copy 0.32) but understate their size (mean signed error -3.0 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_S": {
+    "class": "sim_wrong",
+    "text": "Surge (outlet-stage) attributions: mean absolute error 2.31 cm on discernible cells, the error of a model that does not respond being 2.36 cm.",
+    "claims": [
+     "N06"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_T": {
+    "class": "no_claim",
+    "text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "astar": {
+    "class": "sim_supported_partly",
+    "text": "Added-rain threshold decisions (initially unwarned nodes, rain grid 6.35-76.2 mm): balanced accuracy 0.63 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "must_travel": [
+     "Crossing = window peak >= the node's training p95 (no 1-cm margin on this network)."
+    ],
+    "claims": [
+     "N20"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "simulator": {
+    "class": "observation",
+    "text": "Paired SWMM run from the same state with only the stated driver changed after the issue time (the paper's saved paired runs, read, never recomputed). Valid for this uncalibrated simulated network only.",
+    "claims": [
+     "N03"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "quality": {
+    "class": "observation",
+    "text": "Solver-quality rule fixed before the new metrics (EV-B1): no SWMM error, pump always on, run identical to the base run before the issue time, driver read-back within 1e-6, |routing continuity error| <= 5 %. Storms failing it are flagged and left out of the paper's statistics of that run family.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   }
+  },
+  "hybrid": {
+   "forecast_realized": {
+    "class": "forecast",
+    "text": "Perfect-driver hindcast: the model run with the storm's realized rain and outlet stage, controls held; a diagnostic reference, not an issue-time forecast. In hindsight it is shown beside the simulator's base run. Accuracy does not certify the responses.",
+    "claims": [
+     "N12"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "rain_response": {
+    "class": "sim_supported_partly",
+    "text": "Added 25.4 mm of rain: over runoff-receiving cells where the simulated change exceeds the noise and materiality floors, this architecture's change is a median 0.92 of the simulated change (mean over three seeds; untrained copy 0.00).",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds max(2 x noise floor, 1 cm)."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "stage_response": {
+    "class": "sim_wrong",
+    "text": "Added 30.48 cm of outlet stage: the median response ratio over near-outlet cells is 0.00 for this architecture (registered: the raised ocean boundary is not carried inland). In post hoc measures its response stops at the junctions next to the outlet.",
+    "must_travel": [
+     "The response is not absent: in post hoc measures it is non-zero at the junctions next to the outlet."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "interaction": {
+    "class": "sim_wrong",
+    "text": "Rain x outlet-stage interaction at 25.4 mm and 30.48 cm (post hoc): the simulator shows a detectable interaction in 23.7 % of node-storm cells; this architecture recovers 0.3 % of them (signed recall, mean over seeds).",
+    "must_travel": [
+     "Finite difference of 6-h window peaks around the realized drivers; post hoc."
+    ],
+    "claims": [
+     "N08",
+     "N09"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_R": {
+    "class": "sim_supported_partly",
+    "text": "Rain attributions rank the simulator's per-node rain effects (median rank correlation 0.94; untrained copy 0.15) but understate their size (mean signed error -8.0 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_S": {
+    "class": "sim_wrong",
+    "text": "Surge (outlet-stage) attributions: mean absolute error 2.28 cm on discernible cells, the error of a model that does not respond being 2.36 cm.",
+    "claims": [
+     "N06"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_T": {
+    "class": "no_claim",
+    "text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "astar": {
+    "class": "sim_supported_partly",
+    "text": "Added-rain threshold decisions (initially unwarned nodes, rain grid 6.35-76.2 mm): balanced accuracy 0.72 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "must_travel": [
+     "Crossing = window peak >= the node's training p95 (no 1-cm margin on this network)."
+    ],
+    "claims": [
+     "N20"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "simulator": {
+    "class": "observation",
+    "text": "Paired SWMM run from the same state with only the stated driver changed after the issue time (the paper's saved paired runs, read, never recomputed). Valid for this uncalibrated simulated network only.",
+    "claims": [
+     "N03"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "quality": {
+    "class": "observation",
+    "text": "Solver-quality rule fixed before the new metrics (EV-B1): no SWMM error, pump always on, run identical to the base run before the issue time, driver read-back within 1e-6, |routing continuity error| <= 5 %. Storms failing it are flagged and left out of the paper's statistics of that run family.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   }
+  },
+  "physics_residual": {
+   "forecast_realized": {
+    "class": "forecast",
+    "text": "Perfect-driver hindcast: the model run with the storm's realized rain and outlet stage, controls held; a diagnostic reference, not an issue-time forecast. In hindsight it is shown beside the simulator's base run. Accuracy does not certify the responses.",
+    "claims": [
+     "N12"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "rain_response": {
+    "class": "sim_supported_partly",
+    "text": "Added 25.4 mm of rain: over runoff-receiving cells where the simulated change exceeds the noise and materiality floors, this architecture's change is a median 0.97 of the simulated change (mean over three seeds; untrained copy 0.01).",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds max(2 x noise floor, 1 cm)."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "stage_response": {
+    "class": "sim_wrong",
+    "text": "Added 30.48 cm of outlet stage: the median response ratio over near-outlet cells is 0.00 for this architecture (registered: the raised ocean boundary is not carried inland). In post hoc measures its response stops at the junctions next to the outlet.",
+    "must_travel": [
+     "The response is not absent: in post hoc measures it is non-zero at the junctions next to the outlet."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "interaction": {
+    "class": "sim_wrong",
+    "text": "Rain x outlet-stage interaction at 25.4 mm and 30.48 cm (post hoc): the simulator shows a detectable interaction in 23.7 % of node-storm cells; this architecture recovers 0.0 % of them (signed recall, mean over seeds).",
+    "must_travel": [
+     "Finite difference of 6-h window peaks around the realized drivers; post hoc."
+    ],
+    "claims": [
+     "N08",
+     "N09"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_R": {
+    "class": "sim_supported_partly",
+    "text": "Rain attributions rank the simulator's per-node rain effects (median rank correlation 0.83; untrained copy 0.39) but understate their size (mean signed error -13.6 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_S": {
+    "class": "sim_wrong",
+    "text": "Surge (outlet-stage) attributions: mean absolute error 2.33 cm on discernible cells, the error of a model that does not respond being 2.36 cm.",
+    "claims": [
+     "N06"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_T": {
+    "class": "no_claim",
+    "text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "astar": {
+    "class": "sim_supported_partly",
+    "text": "Added-rain threshold decisions (initially unwarned nodes, rain grid 6.35-76.2 mm): balanced accuracy 0.69 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "must_travel": [
+     "Crossing = window peak >= the node's training p95 (no 1-cm margin on this network)."
+    ],
+    "claims": [
+     "N20"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "simulator": {
+    "class": "observation",
+    "text": "Paired SWMM run from the same state with only the stated driver changed after the issue time (the paper's saved paired runs, read, never recomputed). Valid for this uncalibrated simulated network only.",
+    "claims": [
+     "N03"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "quality": {
+    "class": "observation",
+    "text": "Solver-quality rule fixed before the new metrics (EV-B1): no SWMM error, pump always on, run identical to the base run before the issue time, driver read-back within 1e-6, |routing continuity error| <= 5 %. Storms failing it are flagged and left out of the paper's statistics of that run family.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   }
+  },
+  "physics_only": {
+   "forecast_realized": {
+    "class": "forecast",
+    "text": "Perfect-driver hindcast: the model run with the storm's realized rain and outlet stage, controls held; a diagnostic reference, not an issue-time forecast. In hindsight it is shown beside the simulator's base run. Accuracy does not certify the responses.",
+    "claims": [
+     "N12"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "rain_response": {
+    "class": "sim_supported_partly",
+    "text": "Added 25.4 mm of rain: over runoff-receiving cells where the simulated change exceeds the noise and materiality floors, this architecture's change is a median 0.86 of the simulated change (mean over three seeds; untrained copy 0.01).",
+    "must_travel": [
+     "Response ratios are medians over cells where the simulated change exceeds max(2 x noise floor, 1 cm)."
+    ],
+    "claims": [
+     "N05"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "stage_response": {
+    "class": "sim_wrong",
+    "text": "Added 30.48 cm of outlet stage: the median response ratio over near-outlet cells is 0.00 for this architecture (registered: the raised ocean boundary is not carried inland). In post hoc measures its response stops at the junctions next to the outlet.",
+    "must_travel": [
+     "The response is not absent: in post hoc measures it is non-zero at the junctions next to the outlet."
+    ],
+    "claims": [
+     "N06",
+     "N07"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "interaction": {
+    "class": "sim_wrong",
+    "text": "Rain x outlet-stage interaction at 25.4 mm and 30.48 cm (post hoc): the simulator shows a detectable interaction in 23.7 % of node-storm cells; this architecture recovers 0.0 % of them (signed recall, mean over seeds).",
+    "must_travel": [
+     "Finite difference of 6-h window peaks around the realized drivers; post hoc."
+    ],
+    "claims": [
+     "N08",
+     "N09"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_R": {
+    "class": "sim_supported_partly",
+    "text": "Rain attributions rank the simulator's per-node rain effects (median rank correlation 0.77; untrained copy 0.36) but understate their size (mean signed error -14.5 cm).",
+    "must_travel": [
+     "Ranking agreement is not magnitude agreement."
+    ],
+    "claims": [
+     "N04"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_S": {
+    "class": "sim_wrong",
+    "text": "Surge (outlet-stage) attributions: mean absolute error 2.33 cm on discernible cells, the error of a model that does not respond being 2.36 cm.",
+    "claims": [
+     "N06"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "phi_T": {
+    "class": "no_claim",
+    "text": "The paper makes no paired-simulation claim about the astronomical-tide player.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "astar": {
+    "class": "sim_supported_partly",
+    "text": "Added-rain threshold decisions (initially unwarned nodes, rain grid 6.35-76.2 mm): balanced accuracy 0.67 against 0.50 for constant classifiers and 0.58 for a training-fit linear response (post hoc metric).",
+    "must_travel": [
+     "Crossing = window peak >= the node's training p95 (no 1-cm margin on this network)."
+    ],
+    "claims": [
+     "N20"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "simulator": {
+    "class": "observation",
+    "text": "Paired SWMM run from the same state with only the stated driver changed after the issue time (the paper's saved paired runs, read, never recomputed). Valid for this uncalibrated simulated network only.",
+    "claims": [
+     "N03"
+    ],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   },
+   "quality": {
+    "class": "observation",
+    "text": "Solver-quality rule fixed before the new metrics (EV-B1): no SWMM error, pump always on, run identical to the base run before the issue time, driver read-back within 1e-6, |routing continuity error| <= 5 %. Storms failing it are flagged and left out of the paper's statistics of that run family.",
+    "claims": [],
+    "arch_note": "Architecture-level evidence over the paper's 150 paired test storms (three seeds), not this storm alone."
+   }
+  }
+ },
+ "ledger_values": {
+  "mia.fc.val.q0.gnn.nse.mean": {
+   "value": 0.885796257640938,
+   "post_hoc": false,
+   "desc": "Scenario GNN: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018"
+  },
+  "mia.fc.val.q0.gnn.nse.sd": {
+   "value": 0.0005922454447025296,
+   "post_hoc": false,
+   "desc": "Scenario GNN: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018 -- SD over seeds (unit as the metric)"
+  },
+  "mia.fc.val.q0.persistence.nse.mean": {
+   "value": 0.8514660508949664,
+   "post_hoc": false,
+   "desc": "Persistence: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018"
+  },
+  "mia.fc.test.q0.gnn.nse.mean": {
+   "value": 0.8113149136437815,
+   "post_hoc": false,
+   "desc": "Scenario GNN: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019"
+  },
+  "mia.fc.test.q0.gnn.nse.sd": {
+   "value": 0.0030656253240285065,
+   "post_hoc": false,
+   "desc": "Scenario GNN: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019 -- SD over seeds (unit as the metric)"
+  },
+  "mia.fc.test.q0.persistence.nse.mean": {
+   "value": 0.7551551350709916,
+   "post_hoc": false,
+   "desc": "Persistence: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019"
+  },
+  "beta.fig2a.r.gnn.rho.mean": {
+   "value": 0.9373052962191736,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, gconv trained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.gnn-untrained.rho": {
+   "value": 0.3158322714880768,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, gconv untrained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.gnn.signed-err.mean": {
+   "value": -2.9967625874300516,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, gconv trained: mean signed error (model - simulator) on discernible cells (cm)"
+  },
+  "beta.k.stage.gnn.k-median.mean": {
+   "value": 0.0,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); stage (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); gconv trained"
+  },
+  "beta.fig2a.s.gnn.abs-err.mean": {
+   "value": 2.3149765354651444,
+   "post_hoc": false,
+   "desc": "Shapley phi_S recovery, gconv trained: mean |model - simulator| on discernible cells (cm)"
+  },
+  "beta.fig2a.true-abs-phi-disc.s": {
+   "value": 2.355843795442178,
+   "post_hoc": false,
+   "desc": "Mean |simulator phi_S| on discernible cells (cm) = error of a zero-response model"
+  },
+  "mia.attr.test.surge-b.gnn.untrained.phis.p90": {
+   "value": 0.045807457715272906,
+   "post_hoc": false,
+   "desc": "Scenario GNN (untrained): p90 of phi_S over surge_b cells (issue time x station), test 2019, cm"
+  },
+  "mia.attr.eff-resid.max": {
+   "value": 3.0517578125e-05,
+   "post_hoc": false,
+   "desc": "largest efficiency residual |v(ref) + phi_R + phi_S + phi_T - peak(q0)| over all cells, models, seeds, years, trained and untrained, cm"
+  },
+  "beta.tab3.gnn.ba.mean": {
+   "value": 0.6307639919624554,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, gnn: balanced accuracy"
+  },
+  "beta.tab3.always.ba": {
+   "value": 0.5,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, always: balanced accuracy"
+  },
+  "beta.tab3.linear.ba": {
+   "value": 0.5784724897814122,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, linear: balanced accuracy"
+  },
+  "mia.u1.astar.recall-pct.max": {
+   "value": 0.2938144329896907,
+   "post_hoc": false,
+   "desc": "max over 12 runs: U1 recall of the A* rule against the same model re-run with realized rain (integer percent)"
+  },
+  "mia.u1.astar.recall-pct.min": {
+   "value": 0.1541501976284585,
+   "post_hoc": false,
+   "desc": "min over 12 runs: U1 recall of the A* rule against the same model re-run with realized rain (integer percent)"
+  },
+  "beta.k.rain.gnn.k-median.mean": {
+   "value": 0.7058962556907987,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); gconv trained"
+  },
+  "beta.k.rain.gnn.share-negative.mean": {
+   "value": 0.19452534597300744,
+   "post_hoc": false,
+   "desc": "Share of responsive rain-node cells (simulator rise) where the model's peak FALLS with +25.4 mm rain, gconv"
+  },
+  "mia.fc.val.q0.hybrid.nse.mean": {
+   "value": 0.8849992537234997,
+   "post_hoc": false,
+   "desc": "Hybrid: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018"
+  },
+  "mia.fc.val.q0.hybrid.nse.sd": {
+   "value": 0.0005194759843116653,
+   "post_hoc": false,
+   "desc": "Hybrid: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018 -- SD over seeds (unit as the metric)"
+  },
+  "mia.fc.test.q0.hybrid.nse.mean": {
+   "value": 0.8042764730648595,
+   "post_hoc": false,
+   "desc": "Hybrid: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019"
+  },
+  "mia.fc.test.q0.hybrid.nse.sd": {
+   "value": 0.0011638589131368858,
+   "post_hoc": false,
+   "desc": "Hybrid: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019 -- SD over seeds (unit as the metric)"
+  },
+  "beta.fig2a.r.hybrid.rho.mean": {
+   "value": 0.937050587052958,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, wm3fpd trained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.hybrid-untrained.rho": {
+   "value": 0.1465274336480448,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, wm3fpd untrained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.hybrid.signed-err.mean": {
+   "value": -7.994006799387516,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, wm3fpd trained: mean signed error (model - simulator) on discernible cells (cm)"
+  },
+  "beta.k.stage.hybrid.k-median.mean": {
+   "value": 0.0,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); stage (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); wm3fpd trained"
+  },
+  "beta.fig2a.s.hybrid.abs-err.mean": {
+   "value": 2.279512345405506,
+   "post_hoc": false,
+   "desc": "Shapley phi_S recovery, wm3fpd trained: mean |model - simulator| on discernible cells (cm)"
+  },
+  "beta.tab3.hybrid.ba.mean": {
+   "value": 0.7188868981360207,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, hybrid: balanced accuracy"
+  },
+  "beta.k.rain.hybrid.k-median.mean": {
+   "value": 0.9169251539138467,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); wm3fpd trained"
+  },
+  "mia.fc.val.q0.physres.nse.mean": {
+   "value": 0.8745515334915686,
+   "post_hoc": false,
+   "desc": "Physics + residual: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018"
+  },
+  "mia.fc.val.q0.physres.nse.sd": {
+   "value": 0.003720388228873651,
+   "post_hoc": false,
+   "desc": "Physics + residual: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018 -- SD over seeds (unit as the metric)"
+  },
+  "mia.fc.test.q0.physres.nse.mean": {
+   "value": 0.7740662147563935,
+   "post_hoc": false,
+   "desc": "Physics + residual: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019"
+  },
+  "mia.fc.test.q0.physres.nse.sd": {
+   "value": 0.002052461177311599,
+   "post_hoc": false,
+   "desc": "Physics + residual: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019 -- SD over seeds (unit as the metric)"
+  },
+  "beta.fig2a.r.physres.rho.mean": {
+   "value": 0.8282831677140768,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9wm4 trained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.physres-untrained.rho": {
+   "value": 0.3907335531511406,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9wm4 untrained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.physres.signed-err.mean": {
+   "value": -13.554890646199366,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9wm4 trained: mean signed error (model - simulator) on discernible cells (cm)"
+  },
+  "beta.k.stage.physres.k-median.mean": {
+   "value": 5.867268734610115e-06,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); stage (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9wm4 trained"
+  },
+  "beta.fig2a.s.physres.abs-err.mean": {
+   "value": 2.330937595869656,
+   "post_hoc": false,
+   "desc": "Shapley phi_S recovery, d9wm4 trained: mean |model - simulator| on discernible cells (cm)"
+  },
+  "beta.tab3.physres.ba.mean": {
+   "value": 0.6923836634233943,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, physres: balanced accuracy"
+  },
+  "beta.k.rain.physres.k-median.mean": {
+   "value": 0.9660334764756763,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9wm4 trained"
+  },
+  "mia.fc.val.q0.physonly.nse.mean": {
+   "value": 0.8564321796203243,
+   "post_hoc": false,
+   "desc": "Physics-only: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018"
+  },
+  "mia.fc.val.q0.physonly.nse.sd": {
+   "value": 0.0007957101893629125,
+   "post_hoc": false,
+   "desc": "Physics-only: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), validation year 2018 -- SD over seeds (unit as the metric)"
+  },
+  "mia.fc.test.q0.physonly.nse.mean": {
+   "value": 0.7522116287551389,
+   "post_hoc": false,
+   "desc": "Physics-only: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019"
+  },
+  "mia.fc.test.q0.physonly.nse.sd": {
+   "value": 0.0018135731685194846,
+   "post_hoc": false,
+   "desc": "Physics-only: canal NSE (median over stations), issue-time scenario q0 (gates/pumps and surge held at the last observation; rain = ridge-regression 48-h forecast fitted on 2015-2017, spread evenly over the horizon; astronomical tide as computed), test year 2019 -- SD over seeds (unit as the metric)"
+  },
+  "beta.fig2a.r.physonly.rho.mean": {
+   "value": 0.7736514270158815,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9phys trained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.physonly-untrained.rho": {
+   "value": 0.3583247878798869,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9phys untrained: rank correlation across scored nodes, median over issue times"
+  },
+  "beta.fig2a.r.physonly.signed-err.mean": {
+   "value": -14.520959571952227,
+   "post_hoc": false,
+   "desc": "Shapley phi_R recovery, d9phys trained: mean signed error (model - simulator) on discernible cells (cm)"
+  },
+  "beta.k.stage.physonly.k-median.mean": {
+   "value": 3.6327923191775436e-06,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); stage (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9phys trained"
+  },
+  "beta.fig2a.s.physonly.abs-err.mean": {
+   "value": 2.3334007035812543,
+   "post_hoc": false,
+   "desc": "Shapley phi_S recovery, d9phys trained: mean |model - simulator| on discernible cells (cm)"
+  },
+  "beta.tab3.physonly.ba.mean": {
+   "value": 0.6695834274456485,
+   "post_hoc": true,
+   "desc": "Rain threshold classification, physonly: balanced accuracy"
+  },
+  "beta.k.rain.physonly.k-median.mean": {
+   "value": 0.8554192148018606,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9phys trained"
+  },
+  "beta.k.rain.gnn-untrained.k-median": {
+   "value": -5.063329403585139e-05,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); gconv untrained"
+  },
+  "beta.fig3.irs.sim.share_det": {
+   "value": 0.2371658615136876,
+   "post_hoc": true,
+   "desc": "Simulator: share of node-issue cells with a detectable rain x outlet-stage interaction at +25.4 mm / +30.48 cm"
+  },
+  "beta.fig3.irs.gconv.trained.recall": {
+   "value": 0.007785623755205504,
+   "post_hoc": true,
+   "desc": "Scenario GNN (trained): recall of the rain x outlet-stage interaction at +25.4 mm / +30.48 cm"
+  },
+  "beta.k.rain.hybrid-untrained.k-median": {
+   "value": 0.0010324330468916,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); wm3fpd untrained"
+  },
+  "beta.fig3.irs.wm3fpd.trained.recall": {
+   "value": 0.0034854245880861848,
+   "post_hoc": true,
+   "desc": "Hybrid forecaster (trained): recall of the rain x outlet-stage interaction at +25.4 mm / +30.48 cm"
+  },
+  "beta.k.rain.physres-untrained.k-median": {
+   "value": 0.0099122440640152,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9wm4 untrained"
+  },
+  "beta.fig3.irs.d9wm4.trained.recall": {
+   "value": 0.0003168567807351077,
+   "post_hoc": true,
+   "desc": "Physics + state residual (trained): recall of the rain x outlet-stage interaction at +25.4 mm / +30.48 cm"
+  },
+  "beta.k.rain.physonly-untrained.k-median": {
+   "value": 0.0055866184653018,
+   "post_hoc": false,
+   "desc": "response ratio k (median over responsive cells); rain (+25.4 mm rain on rain nodes / +30.48 cm outlet stage on near-outfall nodes); d9phys untrained"
+  },
+  "beta.fig3.irs.d9phys.trained.recall": {
+   "value": 0.0,
+   "post_hoc": true,
+   "desc": "Physics-only model (trained): recall of the rain x outlet-stage interaction at +25.4 mm / +30.48 cm"
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "facts": [
+  {
+   "id": "variable:WATER",
+   "category": "variable",
+   "text": "Canal WATER stage (water level) at a monitored structure, in cm (SFBench feet x 30.48, floodxai/data.py). This is the forecast target; an unusually high stage is the flood-risk condition.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "variable:GATE",
+   "category": "variable",
+   "text": "A hydraulic control GATE on a canal. Opening a gate releases water downstream and lowers the upstream canal stage; it is an operator control action. In these models the gate command is a fraction of the station's training-period maximum opening.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "variable:PUMP",
+   "category": "variable",
+   "text": "A PUMP station. Running a pump moves water out of a canal reach and lowers its stage; it is an operator control action. In these models the pump command is a fraction of the station's training-period maximum.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "variable:RAIN",
+   "category": "variable",
+   "text": "RAINFALL forcing (inflow driver). More rain raises canal stage with a lag. Under the issue-time scenario the model receives a statistical 48-h rain forecast as its future rain.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "variable:WELL",
+   "category": "variable",
+   "text": "Groundwater (WELL) level, a dynamic co-state exchanged with the canal. Coastal wells rise with ocean tide/surge and can push water into the canal.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "variable:TIDE",
+   "category": "variable",
+   "text": "Ocean TIDE boundary from a NOAA gauge = astronomical tide + storm-SURGE residual. The astronomical tide is known ahead of time; under the issue-time scenario the future surge is held at its last observed value because no ocean model is available.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "naming:suffix",
+   "category": "naming",
+   "text": "SFBench node-id suffixes: '_T' tailwater and '_H' headwater WATER gauges at a structure; '_P' PUMP; '_GW'/'_GW1'/'_GW2' groundwater WELL; a bare structure id with GATE type is the control gate.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "process:compound_flooding",
+   "category": "process",
+   "text": "South-Florida canal flooding is COMPOUND: stage is set jointly by rainfall-runoff (inflow), the ocean tide/storm-surge boundary (which sets the downstream head the canal must gravity-drain against), and the shallow groundwater table. An elevated ocean boundary suppresses drainage, so rainfall and surge together can flood when neither alone would.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "process:gate_hydraulics",
+   "category": "process",
+   "text": "A control gate passes flow driven by the head difference across it: opening it increases downstream conveyance and lowers the upstream (headwater) stage, while it can raise the downstream (tailwater) stage. Gate and pump operations are first-order controls on local canal stage.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "process:headwater_tailwater",
+   "category": "process",
+   "text": "At a structure, headwater ('_H') is the upstream pool and tailwater ('_T') the downstream pool. A high tailwater stage indicates backwater / limited downstream conveyance.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "process:groundwater_coupling",
+   "category": "process",
+   "text": "The surficial Biscayne aquifer is highly transmissive and tightly coupled to canal stage (canals both drain and recharge it). Near the coast the water table rises with tide/surge, cutting the canal's capacity to shed water -- a compound-flood amplifier.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "hydrologic_rules:empirical_vs_regulatory",
+   "category": "hydrologic_rules",
+   "text": "Stage references derived from the historical record (percentiles of past stage) are EMPIRICAL/statistical context and must NOT be presented as official regulatory normal/alert/flood stages, which come from the operating authority and are not in this dataset.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "hydrologic_rules:mechanism_needs_forcing",
+   "category": "hydrologic_rules",
+   "text": "Attributing a specific flood mechanism (backwater, storm surge, pluvial/rainfall, groundwater) requires forcing and stage evidence -- rainfall amount, tide/surge value, up/downstream head difference, and peak timing. Which input the model relies on is NOT sufficient to establish the physical cause.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "policy:simulator_vs_operational",
+   "category": "policy",
+   "text": "A control scenario or intervention from the forecasting model is a diagnostic EXPERIMENT (which lever the model thinks matters), not an operational instruction.",
+   "source_period": "static domain knowledge (not tied to a period)"
+  },
+  {
+   "id": "event:fay_2008",
+   "category": "event",
+   "text": "Tropical Storm Fay, August 2008: a stalled system that dropped extreme rainfall (inland/pluvial flooding), NOT primarily storm surge.",
+   "source_period": "August 2008"
+  },
+  {
+   "id": "event:repository_S6p1_2010_Sept_Extreme_Rain_Event",
+   "category": "event",
+   "text": "Flood observation repository: '2010 Sept Extreme Rain Event', 2 entries within 25 km of a S6p1 canal station, 2010-09-30 12:57:17 to 2010-09-30 13:56:40 (UTC).",
+   "source_period": "2010-09-30 12:57:17 .. 2010-09-30 13:56:40 (repository entries before the cutoff)"
+  },
+  {
+   "id": "model:issue_time_scenario",
+   "category": "model",
+   "text": "The forecasting models predict 48 h of canal stage from 168 h of history. At issue time they receive a scenario for the future drivers: rain = a statistical 48-h rain forecast fitted on 2015-2017, storm surge held at its last value, gates and pumps held at their last commands, astronomical tide computed."
+  },
+  {
+   "id": "model:threshold",
+   "category": "model",
+   "text": "The high-water threshold of a station is the 95th percentile of its stage over the training period (2015-2017). It is a statistical proxy for high water, not an official flood or warning level. A model warning means the forecast peak reaches this threshold; it is a model output, not a flood."
+  },
+  {
+   "id": "model:what_if",
+   "category": "model",
+   "text": "What-if answers (more rain, a higher sea, a different gate or pump setting) are simulated outcomes of the forecasting model under a changed scenario. They are model outputs, not observations, and on the real canal system they cannot be checked against what would have happened."
+  },
+  {
+   "id": "evidence:classes",
+   "category": "evidence",
+   "text": "Every answer carries an evidence label. 'Not checkable on Miami-Dade': no observation can show whether the answer is right. 'Supported (in part) by paired simulations': the same architecture, trained on a simulated drainage network, answered the same kind of question correctly (in part). 'Shown wrong in paired simulations': on the simulated network this kind of answer was wrong for the architecture."
+  },
+  {
+   "id": "evidence:simulated_networks",
+   "category": "evidence",
+   "text": "The simulated drainage networks (EPA-SWMM via pystorms) are not calibrated to Miami-Dade. Results there are evidence about an architecture, not about a Miami-Dade station."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "rule": "Notable issue times of the 2019 test year (indices into the 6-h issue grid), chosen from information available at issue time and independent of every model: the 10 largest 48-h rain forecasts (area mean) and the 10 highest held storm surges (max over the tide gauges), at least 48 h apart.",
+ "test": {
+  "rain": [
+   603,
+   951,
+   831,
+   1397,
+   282,
+   1091,
+   638,
+   863,
+   80,
+   690
+  ],
+  "surge": [
+   1259,
+   959,
+   1075,
+   325,
+   1113,
+   815,
+   1224,
+   1105,
+   290,
+   1251
+  ]
+ }
+}

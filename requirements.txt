@@ -5,6 +5,9 @@ pandas==2.2.3
 scipy==1.15.2
 pyproj==3.7.1
 shapely==2.1.0
+# assistant page (the LLM itself is served by ollama, see assistant/serve_llm.sh)
+aiohttp==3.11.16
+openai==3.19.2
 # simulator (SWMM 5.2.4); gen_storms.py and cf_truth.py need only numpy and these
 pyswmm==2.1.0
 swmm-toolkit==0.17.0
