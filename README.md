@@ -1,4 +1,4 @@
-# Interpretable Compound Flood Forecasting with Evidence-Graded Explanations: code
+# [Interpretable Compound Flood Forecasting with Evidence-Graded Explanations](https://arxiv.org/pdf/2611.35471)
 
 Code for the Preprint paper of the same title. Four scenario forecasters predict water levels from
 explicit future drivers (rain, ocean boundary, gate and pump operations). Every forecast peak is explained by driver
